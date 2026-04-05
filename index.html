@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>California Home Inspection Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --charcoal: #333333;
+      --black: #111111;
+      --slate: #4a4a4a;
+      --off-white: #f5f5f0;
+      --warm-gray: #e8e6e1;
+      --accent: #c8a96e;
+      --accent-dark: #a88a50;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--off-white);
+      color: var(--charcoal);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--black);
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--black) !important;
+      padding: 10px 24px;
+      font-weight: 900 !important;
+      letter-spacing: 0.15em !important;
+      transition: background 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark) !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      padding: 80px 40px 80px 80px;
+      max-width: 700px;
+      margin-left: auto;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #999;
+      max-width: 460px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #555;
+    }
+
+    .btn-outline:hover {
+      border-color: #fff;
+    }
+
+    .hero-visual {
+      height: 100%;
+      min-height: 100vh;
+      position: relative;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(17,17,17,0.3) 0%,
+        rgba(17,17,17,0.15) 50%,
+        rgba(17,17,17,0.6) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 60px,
+          rgba(200,169,110,0.06) 60px,
+          rgba(200,169,110,0.06) 61px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(200,169,110,0.06) 60px,
+          rgba(200,169,110,0.06) 61px
+        );
+      z-index: 2;
+    }
+
+    .hero-graphic {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .hero-graphic svg {
+      width: 200px;
+      height: 200px;
+      opacity: 0.25;
+      filter: drop-shadow(0 0 30px rgba(200,169,110,0.2));
+    }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      z-index: 4;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .stat {
+      padding: 32px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ─── SERVICES ─── */
+    .services {
+      padding: 120px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--slate);
+      line-height: 1.8;
+      max-width: 500px;
+      justify-self: end;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--warm-gray);
+      border: 2px solid var(--warm-gray);
+    }
+
+    .service-card {
+      background: #fff;
+      padding: 48px 36px;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      background: var(--black);
+      color: #fff;
+    }
+
+    .service-card:hover .service-title {
+      color: #fff;
+    }
+
+    .service-card:hover .service-desc {
+      color: #999;
+    }
+
+    .service-card:hover .service-icon {
+      color: var(--accent);
+    }
+
+    .service-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: var(--charcoal);
+      transition: color 0.3s;
+    }
+
+    .service-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--black);
+      margin-bottom: 16px;
+      transition: color 0.3s;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--slate);
+      transition: color 0.3s;
+    }
+
+    /* ─── IMAGE STRIP ─── */
+    .image-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .image-strip-item {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-strip-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .image-strip-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .image-strip-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(17,17,17,0.25);
+      transition: background 0.3s;
+    }
+
+    .image-strip-item:hover::after {
+      background: rgba(17,17,17,0.05);
+    }
+
+    .image-strip-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 2;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(17,17,17,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .image-strip {
+        grid-template-columns: 1fr 1fr;
+        height: auto;
+      }
+      .image-strip-item {
+        height: 240px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .image-strip {
+        grid-template-columns: 1fr;
+      }
+      .image-strip-item {
+        height: 220px;
+      }
+    }
+
+    /* ─── WHY US ─── */
+    .why-us {
+      background: var(--black);
+      color: #fff;
+      padding: 120px 40px;
+    }
+
+    .why-us-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-content .section-tag {
+      color: var(--accent);
+    }
+
+    .why-content .section-title {
+      color: #fff;
+      margin-bottom: 32px;
+    }
+
+    .why-content p {
+      color: #999;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .why-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      margin-top: 8px;
+    }
+
+    .why-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .why-block {
+      background: var(--charcoal);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .why-block-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .why-block-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    /* ─── PROCESS ─── */
+    .process {
+      padding: 120px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .process .section-header {
+      margin-bottom: 80px;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: var(--warm-gray);
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: var(--black);
+      color: var(--accent);
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      color: var(--black);
+    }
+
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonial {
+      background: var(--warm-gray);
+      padding: 100px 40px;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .testimonial::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(245,245,240,0.92);
+    }
+
+    .testimonial-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .testimonial-quote {
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--black);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .testimonial-quote::before {
+      content: '\201C';
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 0;
+      position: relative;
+      top: 30px;
+      margin-right: 8px;
+    }
+
+    .testimonial-author {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .testimonial-author strong {
+      color: var(--black);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* ─── CTA ─── */
+    .cta {
+      background: var(--black);
+      padding: 120px 40px;
+      text-align: center;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(17,17,17,0.88);
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta .section-tag {
+      color: var(--accent);
+      justify-content: center;
+    }
+
+    .cta .section-tag::before {
+      display: none;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .cta p {
+      color: #999;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .cta .btn-group {
+      justify-content: center;
+    }
+
+    .cta-phone {
+      margin-top: 32px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .cta-phone a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0a0a0a;
+      padding: 80px 40px 40px;
+      color: #666;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #555;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      color: #555;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1a1a1a;
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #444;
+    }
+
+    .footer-bottom a {
+      color: #444;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--accent);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding: 120px 40px 80px;
+        margin: 0;
+      }
+
+      .hero-visual {
+        min-height: 50vh;
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+      }
+
+      .section-desc {
+        justify-self: start;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-us-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--black);
+        padding: 24px 40px;
+        border-top: 1px solid #222;
+        gap: 20px;
+      }
+
+      .hero-content {
+        padding: 120px 24px 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-visual {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">CALIFORNIA<br><span>HOME INSPECT</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Licensed &amp; Insured</div>
+      <h1>PROTECT YOUR<br>INVESTMENT<em>WITH CERTAINTY.</em></h1>
+      <p>Comprehensive residential inspections across California. We uncover what others miss so you can buy, sell, or maintain with confidence.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Schedule Inspection</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" alt="Modern Southern California coastal home exterior" loading="eager">
+      <div class="hero-graphic">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="80" width="140" height="100" stroke="white" stroke-width="2"/>
+          <path d="M10 80 L100 20 L190 80" stroke="white" stroke-width="2"/>
+          <rect x="80" y="130" width="40" height="50" stroke="white" stroke-width="2"/>
+          <rect x="45" y="100" width="25" height="25" stroke="white" stroke-width="2"/>
+          <rect x="130" y="100" width="25" height="25" stroke="white" stroke-width="2"/>
+          <circle cx="160" cy="55" r="20" stroke="white" stroke-width="2"/>
+          <path d="M173 68 L190 85" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5,000+</div>
+          <div class="stat-label">Homes Inspected</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">INSPECTION<br>SERVICES</h2>
+      </div>
+      <p class="section-desc">Every inspection follows a rigorous, standardized process. We examine structural, mechanical, and safety systems so nothing gets overlooked.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="12" width="24" height="16" stroke="currentColor" stroke-width="2"/><path d="M2 12L16 2L30 12" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">Pre-Purchase Inspection</div>
+        <div class="service-desc">Full property evaluation before you buy. We identify defects, safety hazards, and maintenance issues to protect your investment.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="6" width="20" height="20" stroke="currentColor" stroke-width="2"/><path d="M6 16H26M16 6V26" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">Pre-Listing Inspection</div>
+        <div class="service-desc">Sell with confidence. Address issues before listing to avoid surprises, speed up negotiations, and maximize your home's value.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="14" width="24" height="14" stroke="currentColor" stroke-width="2"/><path d="M8 14V8C8 4.68629 10.6863 2 14 2H18C21.3137 2 24 4.68629 24 8V14" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">Foundation &amp; Structural</div>
+        <div class="service-desc">Specialized assessment of foundations, load-bearing walls, and structural components. Critical for California seismic zones.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2"/><path d="M16 8V16L22 22" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">Roof Inspection</div>
+        <div class="service-desc">Thorough evaluation of roofing materials, flashing, drainage, and structural integrity. Detailed condition reporting with imagery.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 28L16 4L28 28H4Z" stroke="currentColor" stroke-width="2"/><path d="M16 18V22M16 24V24.5" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">Electrical &amp; Plumbing</div>
+        <div class="service-desc">Complete review of electrical panels, wiring, plumbing supply lines, drainage systems, and water heaters for code compliance.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2"/><path d="M10 16L14 20L22 12" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="service-title">New Construction</div>
+        <div class="service-desc">Phase inspections during construction and final walkthrough reviews. Ensure your new build meets quality standards before closing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE STRIP -->
+  <section class="image-strip">
+    <div class="image-strip-item">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Luxury California coastal home with ocean view" loading="lazy">
+      <div class="image-strip-label">Coastal Properties</div>
+    </div>
+    <div class="image-strip-item">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Modern SoCal home interior inspection" loading="lazy">
+      <div class="image-strip-label">Interior Systems</div>
+    </div>
+    <div class="image-strip-item">
+      <img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=600&q=80" alt="Southern California neighborhood homes" loading="lazy">
+      <div class="image-strip-label">Residential Roofing</div>
+    </div>
+    <div class="image-strip-item">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="California beachside property exterior" loading="lazy">
+      <div class="image-strip-label">Foundation &amp; Structure</div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us" id="why-us">
+    <div class="why-us-inner">
+      <div class="why-content">
+        <div class="section-tag">Why Choose Us</div>
+        <h2 class="section-title">BUILT ON<br>INTEGRITY.</h2>
+        <p>We are independent, third-party inspectors with no ties to contractors, agents, or repair companies. Our only allegiance is to you and the truth about your property.</p>
+        <ul class="why-list">
+          <li>InterNACHI Certified Professional Inspector</li>
+          <li>California Real Estate Inspection Association member</li>
+          <li>Same-day digital reports with photos and video</li>
+          <li>Available 7 days a week including evenings</li>
+          <li>Serving all of Southern and Northern California</li>
+          <li>$25,000 honor guarantee &amp; E&amp;O insurance</li>
+        </ul>
+      </div>
+      <div class="why-visual">
+        <div class="why-block">
+          <div class="why-block-number">48HR</div>
+          <div class="why-block-label">Report Delivery</div>
+        </div>
+        <div class="why-block">
+          <div class="why-block-number">400+</div>
+          <div class="why-block-label">Point Checklist</div>
+        </div>
+        <div class="why-block">
+          <div class="why-block-number">4.9</div>
+          <div class="why-block-label">Star Rating</div>
+        </div>
+        <div class="why-block">
+          <div class="why-block-number">0</div>
+          <div class="why-block-label">Conflicts of Interest</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">OUR<br>PROCESS</h2>
+      </div>
+      <p class="section-desc">From booking to report delivery, we've streamlined every step so you can focus on what matters.</p>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-title">Book Online</div>
+        <div class="step-desc">Select your property type and preferred date. Instant confirmation with no hidden fees.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-title">On-Site Inspection</div>
+        <div class="step-desc">Our certified inspector performs a thorough 400+ point evaluation of your property.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-title">Detailed Report</div>
+        <div class="step-desc">Receive a comprehensive digital report with photos, videos, and clear recommendations.</div>
+      </div>
+      <div class="step">
+        <div class="step-number">04</div>
+        <div class="step-title">Ongoing Support</div>
+        <div class="step-desc">We're available for follow-up questions and can connect you with trusted specialists.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="testimonial-inner">
+      <div class="testimonial-quote">The inspection report was incredibly thorough. They found a major foundation issue that two other inspectors missed. Saved us from a costly mistake on our first home purchase.</div>
+      <div class="testimonial-author">
+        <strong>Sarah &amp; James M.</strong>
+        First-Time Homebuyers &mdash; San Diego, CA
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div class="cta-inner">
+      <div class="section-tag">Get Started</div>
+      <h2>SCHEDULE YOUR<br>INSPECTION TODAY.</h2>
+      <p>Protect your investment with a professional, unbiased home inspection. Online booking available with flexible scheduling.</p>
+      <div class="btn-group">
+        <a href="#" class="btn btn-primary">Book Online Now</a>
+        <a href="#" class="btn btn-outline">Request a Quote</a>
+      </div>
+      <div class="cta-phone">Or call us directly: <a href="tel:+18005551234">(800) 555-1234</a></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">CALIFORNIA<br><span>HOME INSPECT</span></a>
+          <p>Licensed, insured, and committed to delivering the most thorough home inspections in California.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Pre-Purchase</a></li>
+            <li><a href="#">Pre-Listing</a></li>
+            <li><a href="#">Foundation</a></li>
+            <li><a href="#">Roof</a></li>
+            <li><a href="#">New Construction</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Certifications</a></li>
+            <li><a href="#">Sample Report</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+18005551234">(800) 555-1234</a></li>
+            <li><a href="mailto:info@calhomeinspect.com">info@calhomeinspect.com</a></li>
+            <li><a href="#">Los Angeles, CA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 California Home Inspect. All rights reserved.</span>
+        <span><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a> &nbsp;&middot;&nbsp; <a href="#">Sitemap</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
